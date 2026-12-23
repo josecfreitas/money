@@ -1,9 +1,9 @@
 {
   "name": "@josecfreitas/money",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Framework-independent money input mask with minor-unit typing and exact decimal strings",
   "license": "MIT",
-  "keywords": ["money", "currency", "input", "mask", "decimal"],
+  "keywords": ["money", "currency", "input", "mask", "decimal", "react"],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/josecfreitas/money.git"
@@ -24,6 +24,10 @@
     "./dom": {
       "types": "./dist/dom.d.ts",
       "import": "./dist/dom.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js"
     }
   },
   "files": ["dist/*.js", "dist/*.d.ts"],
@@ -35,7 +39,15 @@
     "test:package": "node test/verify-pack.mjs",
     "verify": "npm test && npm run test:package"
   },
+  "peerDependencies": {
+    "react": "^18.2.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": { "optional": true }
+  },
   "devDependencies": {
+    "@types/react": "19.2.14",
+    "esbuild": "0.28.2",
     "playwright": "1.66.0",
     "typescript": "5.9.3"
   }

@@ -28,6 +28,42 @@ Create one mask per configuration and reuse it. The mask holds no field state.
 
 Use `value` for storage and `display` for rendering. The mask ignores unrelated characters and truncates overflow. Validate amounts against your business rules separately.
 
+## Use a controlled React input
+
+React 18.2 and 19 are supported as optional peers. Import the hook from the React entry point in an app that already uses React.
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { useMoneyInput } from "@josecfreitas/money/react";
+
+export function AmountField() {
+  const [value, setValue] = useState("0.00");
+  const { inputProps, currencySymbol } = useMoneyInput({
+    value,
+    onValueChange: setValue,
+    currency: "BRL",
+    locale: "pt-BR",
+  });
+
+  return (
+    <label>
+      Amount in reais
+      <span aria-hidden="true">{currencySymbol}</span>
+      <input {...inputProps} />
+      <input type="hidden" name="amount" value={value} />
+    </label>
+  );
+}
+```
+
+Spread `inputProps` onto one text input or a component that forwards native input props. Keep the exact decimal string in state and update it synchronously in `onValueChange`. The visible input contains localized text. The optional hidden field above submits the decimal string.
+
+The hook handles typing, pasting, minus, and caret restoration. It selects the amount on focus unless you set `selectOnFocus: false`. Pass `onFocus`, `onBlur`, and `onKeyDown` to the hook so your handlers run alongside the mask. Calling `preventDefault()` in `onKeyDown` skips the built-in minus action. Add your own `ref`, `id`, styling and ARIA attributes directly to the input.
+
+The hook also reports normalized incoming values. For example, loading `"42"` calls `onValueChange("42.00")`. Use `readOnly` or `disabled` to suppress changes. Omitting `onValueChange` makes the input read-only. With no explicit locale the initial server and client renders use `pt-BR`, then the hook reads the document or browser language.
+
 ## Bind a plain HTML input
 
 ```html
@@ -72,7 +108,7 @@ npx playwright install chromium firefox webkit
 npm run test:package
 ```
 
-The package check installs the tarball into a clean consumer, checks the types and exercises the browser binding in Chromium, Firefox and WebKit.
+The package check installs the tarball in a clean project without React, then tests React 18 and 19 with their matching types. It checks server rendering, hydration, and keyboard input in Chromium, Firefox and WebKit. The test installs the React fixtures from npm.
 
 ## License
 
