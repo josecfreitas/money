@@ -1,0 +1,42 @@
+{
+  "name": "@josecfreitas/money",
+  "version": "0.1.0",
+  "description": "Framework-independent money input mask with minor-unit typing and exact decimal strings",
+  "license": "MIT",
+  "keywords": ["money", "currency", "input", "mask", "decimal"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/josecfreitas/money.git"
+  },
+  "homepage": "https://github.com/josecfreitas/money#readme",
+  "bugs": "https://github.com/josecfreitas/money/issues",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./dom": {
+      "types": "./dist/dom.d.ts",
+      "import": "./dist/dom.js"
+    }
+  },
+  "files": ["dist/*.js", "dist/*.d.ts"],
+  "sideEffects": false,
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc",
+    "prepack": "npm run build",
+    "test": "npm run build && node --test test/unit.test.mjs",
+    "test:package": "node test/verify-pack.mjs",
+    "verify": "npm test && npm run test:package"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0",
+    "typescript": "5.9.3"
+  }
+}
